@@ -262,7 +262,7 @@ async def upload_avatar(
 @app.get("/characters", response_model=list[CharacterResponse])
 async def get_characters():
     async with SessionLocal() as session:
-        statement = select(Character)
+        statement = select(Character).order_by(Character.display_order.asc())
         result = await session.execute(statement)
         characters = result.scalars().all()
         return characters

@@ -61,6 +61,11 @@ class Character(Base):
         String(50),
         nullable=False
     )
+    
+    display_order: Mapped[int] = mapped_column(
+    nullable=False,
+    default=0
+    )
 
     age: Mapped[int] = mapped_column(nullable=False)
 
