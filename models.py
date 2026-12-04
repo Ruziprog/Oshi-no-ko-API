@@ -164,3 +164,21 @@ class Song(Base):
         secondary=song_idols,
         back_populates="songs"
     )
+    
+    song_type: Mapped[str] = mapped_column(
+    String(20),
+    nullable=False
+    )
+
+    season: Mapped[int] = mapped_column(
+        nullable=False
+    )
+
+    episode: Mapped[int | None] = mapped_column(
+        nullable=True
+    )
+
+    cover_url: Mapped[str | None] = mapped_column(
+        String(255),
+        nullable=True
+    )

@@ -1,6 +1,6 @@
 from uuid import UUID
 from fastapi import FastAPI, HTTPException, Depends, UploadFile, File
-from sqlalchemy import select
+from sqlalchemy import select, func
 from pathlib import Path
 from uuid import uuid4
 import shutil
@@ -230,15 +230,19 @@ async def upload_avatar(
 
         return {"avatar_url": user.avatar_url}
     
-    @app.delete("/users/me/avatar")
-    async def delete_avatar(
-        current_user: User = Depends(get_current_user)
+
+@app.delete("/users/me/avatar")
+async def delete_avatar(
+    current_user: User = Depends(get_current_user)
 ):
-        async with SessionLocal() as session:
-            user = await session.get(User, current_user.id)
+    async with SessionLocal() as session:
+        user = await session.get(User, current_user.id)
 
         if user is None:
-            raise HTTPException(status_code=404, detail="User not found")
+            raise HTTPException(
+                status_code=404,
+                detail="User not found"
+            )
 
         if not user.avatar_url:
             raise HTTPException(
@@ -257,6 +261,7 @@ async def upload_avatar(
             old_path.unlink()
 
         return {"message": "Avatar deleted"}
+
 
 
 @app.get("/characters", response_model=list[CharacterResponse])
@@ -297,10 +302,21 @@ async def get_character(character_id: UUID):
     response_model=CharacterResponse,
     status_code=201
 )
-async def create_character(character: CharacterCreate, current_user: User = Depends(get_current_user)):
+async def create_character(
+    character: CharacterCreate,
+    current_user: User = Depends(get_current_user)
+):
     async with SessionLocal() as session:
+        statement = select(
+            func.max(Character.display_order)
+        )
+
+        result = await session.execute(statement)
+        max_order = result.scalar_one()
+
         new_character = Character(
             name=character.name,
+            display_order=(max_order or 0) + 1,
             age=character.age,
             description=character.description,
             role=character.role,
@@ -416,6 +432,10 @@ async def create_song(
 
         new_song = Song(
             title=song.title,
+            song_type=song.song_type,
+            season=song.season,
+            episode=song.episode,
+            cover_url=song.cover_url,
             idols=idols,
         )
         session.add(new_song)
@@ -442,6 +462,10 @@ async def create_song(
         return {
             "id": created_song.id,
             "title": created_song.title,
+            "song_type": created_song.song_type,
+            "season": created_song.season,
+            "episode": created_song.episode,
+            "cover_url": created_song.cover_url,
             "idol_ids": [
                 idol.id for idol in created_song.idols
             ],
@@ -467,18 +491,22 @@ async def get_songs():
         songs = result.scalars().all()
 
         return [
-            {
-                "id": song.id,
-                "title": song.title,
-                "idol_ids": [
-                    idol.id for idol in song.idols
-                ],
-                "idol_names": [
-                    idol.name for idol in song.idols
-                ]
-            }
-            for song in songs
+    {
+        "id": song.id,
+        "title": song.title,
+        "song_type": song.song_type,
+        "season": song.season,
+        "episode": song.episode,
+        "cover_url": song.cover_url,
+        "idol_ids": [
+            idol.id for idol in song.idols
+        ],
+        "idol_names": [
+            idol.name for idol in song.idols
         ]
+    }
+    for song in songs
+]
     
     
 @app.get(
@@ -503,9 +531,14 @@ async def get_song(song_id: UUID):
                 detail="Song not found"
             )
 
+        
         return {
             "id": song.id,
             "title": song.title,
+            "song_type": song.song_type,
+            "season": song.season,
+            "episode": song.episode,
+            "cover_url": song.cover_url,
             "idol_ids": [
                 idol.id for idol in song.idols
             ],
@@ -513,6 +546,7 @@ async def get_song(song_id: UUID):
                 idol.name for idol in song.idols
             ]
         }
+
     
 @app.get(
     "/idols/{idol_id}/songs",
@@ -540,18 +574,22 @@ async def get_idol_songs(idol_id: UUID):
         songs = result.scalars().all()
 
         return [
-            {
-                "id": song.id,
-                "title": song.title,
-                "idol_ids": [
-                    idol.id for idol in song.idols
-                ],
-                "idol_names": [
-                    idol.name for idol in song.idols
-                ]
-            }
-            for song in songs
+    {
+        "id": song.id,
+        "title": song.title,
+        "song_type": song.song_type,
+        "season": song.season,
+        "episode": song.episode,
+        "cover_url": song.cover_url,
+        "idol_ids": [
+            idol.id for idol in song.idols
+        ],
+        "idol_names": [
+            idol.name for idol in song.idols
         ]
+    }
+    for song in songs
+]
         
 @app.get(
     "/idols/{idol_id}/songs/{song_id}",
@@ -585,6 +623,10 @@ async def get_idol_song(
         return {
             "id": song.id,
             "title": song.title,
+            "song_type": song.song_type,
+            "season": song.season,
+            "episode": song.episode,
+            "cover_url": song.cover_url,
             "idol_ids": [
                 idol.id for idol in song.idols
             ],

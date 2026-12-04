@@ -37,12 +37,20 @@ class CharacterResponse(BaseModel):
 
 class SongCreate(BaseModel):
     title: str = Field(min_length=1, max_length=100)
+    song_type: str = Field(min_length=1, max_length=20)
+    season: int = Field(ge=1)
+    episode: int | None = Field(default=None, ge=1)
+    cover_url: str | None = Field(default=None, max_length=255)
     idol_ids: list[UUID] = Field(default_factory=list)
 
 
 class SongResponse(BaseModel):
     id: UUID
     title: str
+    song_type: str
+    season: int
+    episode: int | None
+    cover_url: str | None
     idol_ids: list[UUID]
     idol_names: list[str]
 
