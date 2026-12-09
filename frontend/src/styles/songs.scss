@@ -1,0 +1,240 @@
+.songs-page {
+    min-height: 100vh;
+    width: 100%;
+    padding: 60px 5%;
+    box-sizing: border-box;
+
+    background:
+        radial-gradient(ellipse at 50% 0%, #38203f 0%, transparent 48%),
+        #100d18;
+
+    color: #fff;
+}
+
+/* Header */
+
+.songs-header {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+
+    padding: 35px 20px 45px;
+    margin-bottom: 45px;
+
+    &::after {
+        content: "";
+        position: absolute;
+        bottom: 0;
+        width: min(420px, 80%);
+        height: 1px;
+
+        background: linear-gradient(
+            90deg,
+            transparent,
+            #a78bfa,
+            #ff75b5,
+            #a78bfa,
+            transparent
+        );
+    }
+
+    .songs-eyebrow {
+        color: #d68bc4;
+        font-size: 11px;
+        font-weight: 700;
+        letter-spacing: 5px;
+        margin-bottom: 14px;
+    }
+
+    h1 {
+        margin: 0 0 12px;
+        font-size: clamp(42px, 6vw, 62px);
+
+        background: linear-gradient(90deg, #ff70b8, #d9a4ff);
+        background-clip: text;
+        -webkit-background-clip: text;
+        color: transparent;
+    }
+
+    p {
+        color: #aaa0b8;
+        font-size: 15px;
+        letter-spacing: 0.5px;
+    }
+}
+
+/* Grid */
+
+.songs-grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 30px;
+    align-items: stretch;
+}
+
+/* Song card */
+
+.song-card {
+    overflow: hidden;
+    min-width: 0;
+
+    background:
+        radial-gradient(ellipse at 50% 0%, #57305c55, transparent 65%),
+        linear-gradient(145deg, #261d34, #15111f);
+
+    border: 1px solid rgba(255, 255, 255, 0.09);
+    border-radius: 18px;
+
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
+
+    transition:
+        transform 0.3s ease,
+        border-color 0.3s ease,
+        box-shadow 0.3s ease;
+
+    &:hover {
+        transform: translateY(-8px);
+        border-color: #ff70b8;
+
+        box-shadow:
+            0 20px 45px rgba(214, 76, 170, 0.16),
+            0 0 25px rgba(214, 76, 170, 0.1);
+    }
+}
+
+/* Cover */
+
+.song-cover {
+    position: relative;
+    width: 100%;
+    aspect-ratio: 1 / 1;
+    overflow: hidden;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    background:
+        radial-gradient(ellipse at center, #70406d55, transparent 70%),
+        linear-gradient(145deg, #30243e, #21182d);
+
+    img {
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+        display: block;
+
+        transition: transform 0.5s ease;
+    }
+}
+
+.song-card:hover .song-cover img {
+    transform: scale(1.06);
+}
+
+.cover-placeholder {
+    color: #a99ab5;
+    font-size: 13px;
+    text-align: center;
+    padding: 15px;
+}
+
+/* Song information */
+
+.song-info {
+    position: relative;
+    padding: 22px;
+
+    background: linear-gradient(
+        180deg,
+        rgba(30, 22, 42, 0.96),
+        rgba(19, 15, 29, 0.98)
+    );
+
+    h2 {
+        margin: 0 0 14px;
+        font-size: 21px;
+        font-weight: 700;
+        color: #fff;
+        overflow-wrap: anywhere;
+        transition: color 0.3s ease;
+    }
+}
+
+.song-card:hover .song-info h2 {
+    color: #ff9bd0;
+}
+
+/* Metadata */
+
+.song-type {
+    display: inline-block;
+    padding: 6px 13px;
+
+    border-radius: 20px;
+    background: #a83f91;
+
+    color: #fff;
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 0.5px;
+    text-transform: uppercase;
+}
+
+.song-season,
+.song-episode {
+    margin: 15px 0 0;
+    color: #d2b9df;
+    font-size: 13px;
+}
+
+.song-idols {
+    margin: 14px 0 0;
+    color: #aaa0b8;
+    font-size: 13px;
+    line-height: 1.6;
+}
+
+/* Status */
+
+.songs-status {
+    text-align: center;
+    color: #aaa0b8;
+    padding: 40px 0;
+}
+
+/* Tablet */
+
+@media (max-width: 900px) {
+    .songs-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 22px;
+    }
+}
+
+/* Mobile */
+
+@media (max-width: 600px) {
+    .songs-page {
+        padding: 35px 5%;
+    }
+
+    .songs-grid {
+        grid-template-columns: 1fr;
+    }
+}
+
+/* Reduced motion */
+
+@media (prefers-reduced-motion: reduce) {
+    .song-card,
+    .song-cover img {
+        transition: none;
+    }
+
+    .song-card:hover {
+        transform: none;
+    }
+}

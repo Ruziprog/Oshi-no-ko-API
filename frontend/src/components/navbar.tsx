@@ -55,6 +55,7 @@ function Navbar() {
                             <NavLink to="/login" className="login-nav-button">
                                 Login
                             </NavLink>
+                            <NavLink to="/songs">Songs</NavLink>
                         </div>
                     )}
 
