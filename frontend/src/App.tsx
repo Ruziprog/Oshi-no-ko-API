@@ -7,6 +7,7 @@ import Login from './pages/login'
 import { AuthProvider } from './context/authContext'
 import CharacterDetail from './pages/character_detail'
 import Songs from './pages/songs'
+import SongDetail from './pages/song_detail'
 
 function App() {
   return (
@@ -20,6 +21,7 @@ function App() {
           <Route path="/register" element={<Register />} />
           <Route path="/login" element={<Login />} />
           <Route path="/characters/:id" element={<CharacterDetail />} />
+          <Route path="/songs/:id" element={<SongDetail />} />
         </Routes>
       </BrowserRouter>
     </AuthProvider>

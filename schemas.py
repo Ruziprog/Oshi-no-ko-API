@@ -1,4 +1,4 @@
-
+from datetime import datetime
 from uuid import UUID
 from typing import Any
 from pydantic import BaseModel, ConfigDict, Field, EmailStr
@@ -42,6 +42,11 @@ class SongCreate(BaseModel):
     episode: int | None = Field(default=None, ge=1)
     cover_url: str | None = Field(default=None, max_length=255)
     idol_ids: list[UUID] = Field(default_factory=list)
+    lyrics_original: str | None = None
+    lyrics_romanized: str | None = None
+    lyrics_translation: str | None = None
+    lyrics_source: str | None = Field(default=None, max_length=100)
+    lyrics_source_url: str | None = Field(default=None, max_length=500)
 
 
 class SongResponse(BaseModel):
@@ -53,6 +58,43 @@ class SongResponse(BaseModel):
     cover_url: str | None
     idol_ids: list[UUID]
     idol_names: list[str]
+    lyrics_original: str | None = None
+    lyrics_romanized: str | None = None
+    lyrics_translation: str | None = None
+    lyrics_source: str | None = None
+    lyrics_source_url: str | None = None
 
 class AIProfileResponse(BaseModel):
     profile: str
+    
+
+class SongCreditCreate(BaseModel):
+    role: str = Field(min_length=1, max_length=50)
+    name: str = Field(min_length=1, max_length=100)
+    credited_as: str | None = Field(default=None, max_length=100)
+
+
+class SongCreditResponse(BaseModel):
+    model_config = ConfigDict(from_attributes=True)
+
+    id: UUID
+    role: str
+    name: str
+    credited_as: str | None = None
+
+
+class SongLyricSourceCreate(BaseModel):
+    lyrics_type: str = Field(min_length=1, max_length=30)
+    source_name: str = Field(min_length=1, max_length=100)
+    source_url: str = Field(min_length=1, max_length=500)
+    contributor: str | None = Field(default=None, max_length=100)
+
+class SongLyricSourceResponse(BaseModel):
+    model_config = ConfigDict(from_attributes=True)
+
+    id: UUID
+    lyrics_type: str
+    source_name: str
+    source_url: str
+    contributor: str | None = None
+    accessed_at: datetime

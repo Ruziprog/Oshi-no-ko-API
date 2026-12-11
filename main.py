@@ -17,13 +17,17 @@ from security import (
     verify_password,
     create_access_token,
 )
-from models import User, Character, Song, Idol
+from models import User, Character, Song, Idol, SongCredit, SongLyricSource
 from schemas import (
     UserCreate,
     CharacterCreate,
     CharacterResponse,
     SongCreate,
     SongResponse,
+    SongCreditCreate,
+    SongCreditResponse,
+    SongLyricSourceCreate,
+    SongLyricSourceResponse,
 )
 
 
@@ -436,6 +440,11 @@ async def create_song(
             season=song.season,
             episode=song.episode,
             cover_url=song.cover_url,
+            lyrics_original=song.lyrics_original,
+            lyrics_romanized=song.lyrics_romanized,
+            lyrics_translation=song.lyrics_translation,
+            lyrics_source=song.lyrics_source,
+            lyrics_source_url=song.lyrics_source_url,
             idols=idols,
         )
         session.add(new_song)
@@ -466,6 +475,11 @@ async def create_song(
             "season": created_song.season,
             "episode": created_song.episode,
             "cover_url": created_song.cover_url,
+            "lyrics_original": created_song.lyrics_original,
+            "lyrics_romanized": created_song.lyrics_romanized,
+            "lyrics_translation": created_song.lyrics_translation,
+            "lyrics_source": created_song.lyrics_source,
+            "lyrics_source_url": created_song.lyrics_source_url,
             "idol_ids": [
                 idol.id for idol in created_song.idols
             ],
@@ -498,6 +512,11 @@ async def get_songs():
         "season": song.season,
         "episode": song.episode,
         "cover_url": song.cover_url,
+        "lyrics_original": song.lyrics_original,
+        "lyrics_romanized": song.lyrics_romanized,
+        "lyrics_translation": song.lyrics_translation,
+        "lyrics_source": song.lyrics_source,
+        "lyrics_source_url": song.lyrics_source_url,
         "idol_ids": [
             idol.id for idol in song.idols
         ],
@@ -539,6 +558,11 @@ async def get_song(song_id: UUID):
             "season": song.season,
             "episode": song.episode,
             "cover_url": song.cover_url,
+            "lyrics_original": song.lyrics_original,
+            "lyrics_romanized": song.lyrics_romanized,
+            "lyrics_translation": song.lyrics_translation,
+            "lyrics_source": song.lyrics_source,
+            "lyrics_source_url": song.lyrics_source_url,
             "idol_ids": [
                 idol.id for idol in song.idols
             ],
@@ -581,6 +605,11 @@ async def get_idol_songs(idol_id: UUID):
         "season": song.season,
         "episode": song.episode,
         "cover_url": song.cover_url,
+        "lyrics_original": song.lyrics_original,
+        "lyrics_romanized": song.lyrics_romanized,
+        "lyrics_translation": song.lyrics_translation,
+        "lyrics_source": song.lyrics_source,
+        "lyrics_source_url": song.lyrics_source_url,
         "idol_ids": [
             idol.id for idol in song.idols
         ],
@@ -627,6 +656,11 @@ async def get_idol_song(
             "season": song.season,
             "episode": song.episode,
             "cover_url": song.cover_url,
+            "lyrics_original": song.lyrics_original,
+            "lyrics_romanized": song.lyrics_romanized,
+            "lyrics_translation": song.lyrics_translation,
+            "lyrics_source": song.lyrics_source,
+            "lyrics_source_url": song.lyrics_source_url,
             "idol_ids": [
                 idol.id for idol in song.idols
             ],

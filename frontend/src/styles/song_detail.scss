@@ -1,0 +1,359 @@
+
+.song-detail-page {
+    max-width: 1100px;
+    margin: 0 auto;
+    padding: 60px 30px;
+    min-height: 100vh;
+    color: #ffffff;
+
+    h1 {
+        font-size: 42px;
+        color: #ff75b5;
+        margin-bottom: 30px;
+        text-align: center;
+    }
+}
+
+.lyrics-tabs {
+    display: flex;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 12px;
+    margin-bottom: 35px;
+
+    button {
+        padding: 12px 22px;
+        border: 1px solid #a78bfa;
+        border-radius: 8px;
+        background: #171321;
+        color: #ffffff;
+        cursor: pointer;
+        transition: 0.2s ease;
+
+        &:hover {
+            background: #302342;
+        }
+
+        &.active {
+            background: #a78bfa;
+            color: #ffffff;
+            border-color: #a78bfa;
+        }
+    }
+}
+
+.lyrics-content {
+    min-height: 300px;
+    padding: 35px;
+    background: #171321;
+    border: 1px solid #302342;
+    border-radius: 14px;
+    line-height: 2;
+    font-size: 18px;
+    white-space: pre-wrap;
+    overflow-wrap: anywhere;
+}
+
+.lyrics-source {
+    margin-top: 25px;
+    color: #a78bfa;
+    font-size: 14px;
+}
+
+.song-detail-page a {
+    display: inline-block;
+    margin-top: 12px;
+    color: #ff75b5;
+    text-decoration: none;
+
+    &:hover {
+        text-decoration: underline;
+    }
+}
+
+@media (max-width: 600px) {
+    .song-detail-page {
+        padding: 35px 16px;
+
+        h1 {
+            font-size: 30px;
+        }
+    }
+
+    .lyrics-content {
+        padding: 20px;
+        font-size: 16px;
+    }
+
+    .lyrics-tabs {
+        button {
+            padding: 10px 14px;
+            font-size: 13px;
+        }
+    }
+}
+
+.song-detail-header {
+    display: flex;
+    align-items: center;
+    gap: 35px;
+    margin-bottom: 45px;
+    padding: 30px;
+    background: linear-gradient(135deg, #211a30, #171321);
+    border: 1px solid #302342;
+    border-radius: 18px;
+}
+
+.song-detail-cover {
+    width: 240px;
+    height: 240px;
+    object-fit: cover;
+    border-radius: 12px;
+    box-shadow: 0 8px 30px rgba(0, 0, 0, 0.4);
+}
+
+.song-detail-info {
+    .song-detail-label {
+        color: #a78bfa;
+        font-size: 12px;
+        letter-spacing: 3px;
+    }
+
+    h1 {
+        margin: 15px 0;
+        text-align: left;
+    }
+
+    p {
+        margin-top: 8px;
+        color: #c4b5fd;
+    }
+
+    .song-detail-idols {
+        margin-top: 20px;
+        color: #ff75b5;
+    }
+}
+
+@media (max-width: 650px) {
+    .song-detail-header {
+        flex-direction: column;
+        align-items: flex-start;
+    }
+
+    .song-detail-cover {
+        width: 100%;
+        height: auto;
+        aspect-ratio: 1;
+    }
+}
+
+.lyrics-paragraph {
+    margin-bottom: 30px;
+    line-height: 2;
+    white-space: pre-wrap;
+
+    &:last-child {
+        margin-bottom: 0;
+    }
+}
+
+.back-to-songs {
+    margin-bottom: 25px;
+    padding: 10px 18px;
+    background: transparent;
+    border: 1px solid #a78bfa;
+    border-radius: 8px;
+    color: #c4b5fd;
+    cursor: pointer;
+    transition: 0.2s ease;
+
+    &:hover {
+        background: #211a30;
+        color: #ff75b5;
+        border-color: #ff75b5;
+    }
+}
+
+
+.back-to-songs {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+
+    padding: 10px 18px;
+    margin-bottom: 30px;
+
+    color: #c4b5fd;
+    background: rgba(167, 139, 250, 0.08);
+
+    border: 1px solid rgba(167, 139, 250, 0.25);
+    border-radius: 10px;
+
+    font-size: 14px;
+    font-weight: 500;
+
+    cursor: pointer;
+
+    transition:
+        background 0.3s ease,
+        border-color 0.3s ease,
+        color 0.3s ease,
+        transform 0.3s ease,
+        box-shadow 0.3s ease;
+
+    &:hover {
+        color: #ffffff;
+        background: rgba(167, 139, 250, 0.2);
+        border-color: #a78bfa;
+
+        transform: translateX(-5px);
+        box-shadow: 0 0 18px rgba(167, 139, 250, 0.15);
+    }
+
+    &:active {
+        transform: translateX(-3px) scale(0.97);
+    }
+}
+
+
+.song-detail-page {
+    animation: pageEnter 0.5s ease forwards;
+}
+
+@keyframes pageEnter {
+    from {
+        opacity: 0;
+        transform: translateY(15px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+
+.song-detail-page {
+    animation: songPageEnter 0.65s cubic-bezier(0.22, 1, 0.36, 1) both;
+    transform-origin: center top;
+}
+
+.song-detail-header {
+    animation: songHeaderEnter 0.75s ease both;
+    animation-delay: 0.1s;
+}
+
+.song-detail-cover {
+    animation: coverEnter 0.9s cubic-bezier(0.22, 1, 0.36, 1) both;
+    animation-delay: 0.15s;
+}
+
+.song-detail-info {
+    animation: infoEnter 0.7s ease both;
+    animation-delay: 0.25s;
+}
+
+.lyrics-tabs,
+.lyrics-content,
+.lyrics-source {
+    animation: lyricsEnter 0.65s ease both;
+    animation-delay: 0.35s;
+}
+
+/* Page entrance */
+
+@keyframes songPageEnter {
+    from {
+        opacity: 0;
+        transform: translateY(25px) scale(0.98);
+        filter: blur(5px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+        filter: blur(0);
+    }
+}
+
+@keyframes songHeaderEnter {
+    from {
+        opacity: 0;
+        transform: translateY(20px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+@keyframes coverEnter {
+    from {
+        opacity: 0;
+        transform: scale(0.85) rotate(-3deg);
+    }
+
+    to {
+        opacity: 1;
+        transform: scale(1) rotate(0);
+    }
+}
+
+@keyframes infoEnter {
+    from {
+        opacity: 0;
+        transform: translateX(25px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateX(0);
+    }
+}
+
+@keyframes lyricsEnter {
+    from {
+        opacity: 0;
+        transform: translateY(18px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* Page exit */
+
+.song-detail-page.page-exit {
+    animation: songPageExit 0.45s ease forwards;
+    pointer-events: none;
+}
+
+@keyframes songPageExit {
+    from {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+        filter: blur(0);
+    }
+
+    to {
+        opacity: 0;
+        transform: translateY(20px) scale(0.97);
+        filter: blur(5px);
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .song-detail-page,
+    .song-detail-header,
+    .song-detail-cover,
+    .song-detail-info,
+    .lyrics-tabs,
+    .lyrics-content,
+    .lyrics-source {
+        animation: none !important;
+    }
+}

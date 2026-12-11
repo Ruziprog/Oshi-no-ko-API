@@ -2,12 +2,37 @@ import { useEffect, useState } from 'react'
 import { getSongs } from '../api/songs'
 import type { Song } from '../types/songs'
 import '../styles/songs.scss'
+import { useNavigate } from 'react-router-dom'
+
+
+function renderSongTitle(title: string) {
+    return title.split(/([\u3040-\u30ff\u3400-\u4dbf\u4e00-\u9fff]+)/g).map((part, index) => {
+        const isJapanese = /[\u3040-\u30ff\u3400-\u4dbf\u4e00-\u9fff]/.test(part)
+
+        return isJapanese ? (
+            <span className="japanese-text" key={index}>{part}</span>
+        ) : (
+            part
+        )
+    })
+}
 
 function Songs() {
     const [songs, setSongs] = useState<Song[]>([])
     const [loading, setLoading] = useState(true)
     const [error, setError] = useState<string | null>(null)
+    const navigate = useNavigate()
+    const [isExiting, setIsExiting] = useState(false)
 
+    function openSong(id: string) {
+    if (isExiting) return
+
+    setIsExiting(true)
+
+    setTimeout(() => {
+        navigate(`/songs/${id}`)
+    }, 350)
+}
     useEffect(() => {
         async function fetchSongs() {
             try {
@@ -41,7 +66,7 @@ function Songs() {
     }
 
     return (
-        <main className="songs-page">
+        <main className={`songs-page ${isExiting ? 'catalog-exit' : ''}`}>
             <header className="songs-header">
                 <span className="songs-eyebrow">
                     OSHI NO KO DATABASE
@@ -62,6 +87,7 @@ function Songs() {
                         <article
                             className="song-card"
                             key={song.id}
+                            onClick={() => openSong(song.id)}
                         >
                             <div className="song-cover">
                                 {song.cover_url ? (
@@ -82,7 +108,7 @@ function Songs() {
                             </div>
 
                             <div className="song-info">
-                                <h2>{song.title}</h2>
+                                <h2>{renderSongTitle(song.title)}</h2>
 
                                 <span className="song-type">
                                     {song.song_type}

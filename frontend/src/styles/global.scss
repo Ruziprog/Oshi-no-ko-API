@@ -1,16 +1,30 @@
+
+@import url('https://fonts.googleapis.com/css2?family=Yuji+Syuku&display=swap');
+
 * {
-  margin: 0;
-  padding: 0;
-  box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
 }
 
 body {
-  font-family: Arial, sans-serif;
-  background-color: #121212;
-  color: #ffffff;
+    font-family: Arial, sans-serif;
+    background-color: #121212;
+    color: #ffffff;
 }
 
 button,
 input {
-  font: inherit;
+    font: inherit;
+}
+
+/* Japanese typography */
+:lang(ja) {
+    font-family: 'Yuji Syuku', serif;
+}
+
+@import url('https://fonts.googleapis.com/css2?family=Yuji+Syuku&display=swap');
+
+.japanese-text {
+    font-family: 'Yuji Syuku', serif;
 }

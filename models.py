@@ -1,7 +1,9 @@
-from sqlalchemy import String, ForeignKey, Table, Column, UniqueConstraint
+from sqlalchemy import String, ForeignKey, Table, Column, UniqueConstraint, Text
 from sqlalchemy.orm import DeclarativeBase, Mapped, mapped_column, relationship
 from sqlalchemy.dialects.postgresql import JSONB
 from uuid import UUID, uuid4
+from sqlalchemy import DateTime, Text
+from datetime import datetime, timezone
 
 from sqlalchemy import UUID as SQL_UUID
 
@@ -181,4 +183,123 @@ class Song(Base):
     cover_url: Mapped[str | None] = mapped_column(
         String(255),
         nullable=True
+    )
+    
+    lyrics_original: Mapped[str | None] = mapped_column(
+        Text,
+        nullable=True
+    )
+
+    lyrics_romanized: Mapped[str | None] = mapped_column(
+        Text,
+        nullable=True
+    )
+
+    lyrics_translation: Mapped[str | None] = mapped_column(
+        Text,
+        nullable=True
+    )
+
+    lyrics_source: Mapped[str | None] = mapped_column(
+        String(100),
+        nullable=True
+    )
+
+    lyrics_source_url: Mapped[str | None] = mapped_column(
+        String(500),
+        nullable=True
+    )
+    
+    credits: Mapped[list["SongCredit"]] = relationship(
+    "SongCredit",
+    back_populates="song",
+    cascade="all, delete-orphan"
+)
+
+    lyric_sources: Mapped[list["SongLyricSource"]] = relationship(
+        "SongLyricSource",
+        back_populates="song",
+        cascade="all, delete-orphan"
+    )
+    
+class SongCredit(Base):
+    __tablename__ = "song_credits"
+
+    id: Mapped[UUID] = mapped_column(
+        SQL_UUID(as_uuid=True),
+        primary_key=True,
+        default=uuid4
+    )
+
+    song_id: Mapped[UUID] = mapped_column(
+        SQL_UUID(as_uuid=True),
+        ForeignKey("songs.id", ondelete="CASCADE"),
+        nullable=False
+    )
+
+    role: Mapped[str] = mapped_column(
+        String(50),
+        nullable=False
+    )
+
+    name: Mapped[str] = mapped_column(
+        String(100),
+        nullable=False
+    )
+
+    credited_as: Mapped[str | None] = mapped_column(
+        String(100),
+        nullable=True
+    )
+
+    song: Mapped["Song"] = relationship(
+        "Song",
+        back_populates="credits"
+    )
+
+
+class SongLyricSource(Base):
+    __tablename__ = "song_lyric_sources"
+
+    id: Mapped[UUID] = mapped_column(
+        SQL_UUID(as_uuid=True),
+        primary_key=True,
+        default=uuid4
+    )
+
+    song_id: Mapped[UUID] = mapped_column(
+        SQL_UUID(as_uuid=True),
+        ForeignKey("songs.id", ondelete="CASCADE"),
+        nullable=False
+    )
+
+    lyrics_type: Mapped[str] = mapped_column(
+        String(30),
+        nullable=False
+    )
+
+    source_name: Mapped[str] = mapped_column(
+        String(100),
+        nullable=False
+    )
+
+    source_url: Mapped[str] = mapped_column(
+        String(500),
+        nullable=False
+    )
+
+    contributor: Mapped[str | None] = mapped_column(
+        String(100),
+        nullable=True
+    )
+
+    accessed_at: Mapped[datetime] = mapped_column(
+        DateTime(timezone=True),
+        default=lambda: datetime.now(timezone.utc),
+        nullable=False
+    )
+
+    song: Mapped["Song"] = relationship(
+        "Song",
+        back_populates="lyric_sources"
     )

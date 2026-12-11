@@ -238,3 +238,93 @@
         transform: none;
     }
 }
+
+
+/* Songs catalog entrance */
+
+.songs-page {
+    animation: catalogEnter 0.6s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+.song-card {
+    animation: songCardEnter 0.65s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+.song-card:nth-child(1) {
+    animation-delay: 0.05s;
+}
+
+.song-card:nth-child(2) {
+    animation-delay: 0.12s;
+}
+
+.song-card:nth-child(3) {
+    animation-delay: 0.19s;
+}
+
+.song-card:nth-child(4) {
+    animation-delay: 0.26s;
+}
+
+.song-card:nth-child(5) {
+    animation-delay: 0.33s;
+}
+
+.song-card:nth-child(6) {
+    animation-delay: 0.40s;
+}
+
+@keyframes catalogEnter {
+    from {
+        opacity: 0;
+        transform: translateY(15px);
+        filter: blur(4px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+        filter: blur(0);
+    }
+}
+
+@keyframes songCardEnter {
+    from {
+        opacity: 0;
+        transform: translateY(25px) scale(0.96);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .songs-page,
+    .song-card {
+        animation: none !important;
+    }
+}
+
+
+/* Catalog exit animation */
+
+.songs-page.catalog-exit {
+    pointer-events: none;
+    animation: catalogExit 0.35s ease forwards;
+}
+
+@keyframes catalogExit {
+    from {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+        filter: blur(0);
+    }
+
+    to {
+        opacity: 0;
+        transform: translateY(-15px) scale(0.98);
+        filter: blur(4px);
+    }
+}
