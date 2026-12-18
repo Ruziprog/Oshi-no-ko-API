@@ -669,40 +669,117 @@ async def get_idol_song(
             ]
         }
 
-@app.post(
-    "/ai/characters/{character_id}",
-    response_model=AIProfileResponse
+
+@app.get(
+    "/songs/{song_id}/credits",
+    response_model=list[SongCreditResponse]
 )
-async def generate_character_ai_profile(
-    character_id: UUID,
-    current_user: User = Depends(get_current_user)
-):
+async def get_song_credits(song_id: UUID):
     async with SessionLocal() as session:
-        statement = select(Character).where(
-            Character.id == character_id
+        song = await session.get(Song, song_id)
+
+        if song is None:
+            raise HTTPException(
+                status_code=404,
+                detail="Song not found"
+            )
+
+        statement = select(SongCredit).where(
+            SongCredit.song_id == song_id
         )
 
         result = await session.execute(statement)
-        character = result.scalar_one_or_none()
+        credits = result.scalars().all()
 
-        if character is None:
+        return credits
+
+
+@app.post(
+    "/songs/{song_id}/credits",
+    response_model=SongCreditResponse,
+    status_code=201
+)
+async def create_song_credit(
+    song_id: UUID,
+    credit: SongCreditCreate,
+    current_user: User = Depends(get_current_user)
+):
+    async with SessionLocal() as session:
+        song = await session.get(Song, song_id)
+
+        if song is None:
             raise HTTPException(
                 status_code=404,
-                detail="Character not found"
+                detail="Song not found"
             )
 
-        try:
-            profile = await generate_character_profile(
-                name=character.name,
-                age=character.age,
-                role=character.role,
-                description=character.description
-            )
+        new_credit = SongCredit(
+            song_id=song_id,
+            role=credit.role,
+            name=credit.name,
+            credited_as=credit.credited_as
+        )
 
-        except RuntimeError:
+        session.add(new_credit)
+        await session.commit()
+        await session.refresh(new_credit)
+
+        return new_credit
+
+
+@app.get(
+    "/songs/{song_id}/lyric-sources",
+    response_model=list[SongLyricSourceResponse]
+)
+async def get_song_lyric_sources(song_id: UUID):
+    async with SessionLocal() as session:
+        song = await session.get(Song, song_id)
+
+        if song is None:
             raise HTTPException(
-                status_code=503,
-                detail="AI service is not configured"
+                status_code=404,
+                detail="Song not found"
             )
 
-        return {"profile": profile}
+        statement = select(SongLyricSource).where(
+            SongLyricSource.song_id == song_id
+        )
+
+        result = await session.execute(statement)
+        sources = result.scalars().all()
+
+        return sources
+
+
+@app.post(
+    "/songs/{song_id}/lyric-sources",
+    response_model=SongLyricSourceResponse,
+    status_code=201
+)
+async def create_song_lyric_source(
+    song_id: UUID,
+    source: SongLyricSourceCreate,
+    current_user: User = Depends(get_current_user)
+):
+    async with SessionLocal() as session:
+        song = await session.get(Song, song_id)
+
+        if song is None:
+            raise HTTPException(
+                status_code=404,
+                detail="Song not found"
+            )
+
+        new_source = SongLyricSource(
+            song_id=song_id,
+            lyrics_type=source.lyrics_type,
+            source_name=source.source_name,
+            source_url=source.source_url,
+            contributor=source.contributor
+        )
+
+        session.add(new_source)
+        await session.commit()
+        await session.refresh(new_source)
+
+        return new_source
