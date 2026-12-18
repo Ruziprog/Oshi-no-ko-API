@@ -7,8 +7,6 @@ import shutil
 from deps import get_current_user
 from sqlalchemy.orm import selectinload
 from fastapi.middleware.cors import CORSMiddleware
-from ai_service import generate_character_profile
-from schemas import AIProfileResponse
 
 from fastapi.security import OAuth2PasswordRequestForm
 from database import SessionLocal
