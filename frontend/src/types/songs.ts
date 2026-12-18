@@ -13,3 +13,19 @@ export interface Song {
     idol_ids: string[]
     idol_names: string[]
 }
+
+export interface SongCredit {
+    id: string
+    role: string
+    name: string
+    credited_as: string | null
+}
+
+export interface SongLyricSource {
+    id: string
+    lyrics_type: string
+    source_name: string
+    source_url: string
+    contributor: string | null
+    accessed_at: string
+}
